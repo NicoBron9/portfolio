@@ -15,8 +15,8 @@ La question de recherche principale est pértinente car le canton du Valais est 
 
 ##### Hypothèses:
 
-* Hypothèse 1: Les départs d'avalanche se produisent surtout sur des pentes intermédiaires. Une pente trop raide ne permet pas une bonne accumulation tandis qu'une pente trop faible ne permet pas la mise en mouvement de la neige.
-* Hypothèse 2: La pente et l'altitude sont les deux variables qui contribuent le plus aux prédictions du modèle.
+* Hypothèse 1: La pente et l'altitude sont les deux variables qui contribuent le plus aux prédictions du modèle.
+* Hypothèse 2: Le model Randomforest prédit mieux la présence d’une avalanche que le modèle de régression logistique.
 
 ### Méthodologie:
 
@@ -78,7 +78,13 @@ Le canton du Valais est divisé en 10 zones numérotées à l’aide de Create g
 
 Une grille de points espacés de 100 m est créée avec Create grid (voir figure). Ensuite, Un index spatial est créé pour les points de la grille de prédiction avec l’outil Create spatial index afin de réduire le temps de calcule. Les cinq variables explicatives sont attribuées à chaque point de la même manière que pour les points de classification. Comme pour les points de classification, seuls les points disposant de données complètes sont conservés.
 
+![screen1](img/screen2.png)
+
 ![chaîne de pé-traitement](img/chaine.jpg)
+
+### Résultats
+
+Selon les boxplots ci-dessous, les points d'avalanches se situent en général à une altitude légèrement inférieur comparé aux points de pseudo-absence et leur distribution est aussi moins dispersée. Cela pourrait s'expliquer par le fait que la surveillance est moins présente en haute altitude car il y a moins d'infrastructures ou de potentielles victimes. Ce qui est vulnérable en haute altitude est en grande partie lié au sport d'hiver. Mais dans ce cas, des mesures sont prises pour empêcher ce genre d'événement. Les points d'avalanche ont une pente médiane plus élevée que les points de pseudo-absence, ce qui semble logique car c'est un mouvement gravitaire. Selon ces boxplots, les avalanches se produisent plus fréquemment en forêt. Les arbres pourraient avoir dans ce cas une fonction de stabilisation. Quant aux précipitations et à la nordicité, les différences ne sont que très faibles, ce qui suggère que ce ne sont pas des variables très déterminante dans le déclenchement d'avalanche.
 
 
 
