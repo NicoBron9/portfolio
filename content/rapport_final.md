@@ -71,8 +71,8 @@ AND "pente_1" IS NOT NULL AND "nord_1" IS NOT NULL AND "precip_1" IS NOT NULL). 
 
 ##### 9. Préparation de la validation spatiale
 
-Le canton du Valais est divisé en 10 zones numérotées à l’aide de Create grid et Add autoincremental field (voir figure). Comme les zones aux extrémités su valais étaient trop petites, elles sont été fusionnées à leur voisine avec Field calculator (CASE WHEN "NUM" IN (1, 2) THEN 1 WHEN "NUM" IN (9, 10) THEN 8 ELSE "NUM" - 1 END). Une jointure spatiale a permis d’attribuer à chaque point son numéro de zone (valeur "NUM"). Le champ fid est supprimé grâce à l’outil Drop field(s) pour éviter les erreurs liés aux identifiants dupliqués lors de l’enregistrement de la couche dans le GeoPackage.  Finalement, les colonnes X et Y correspondant aux coordonnées sont ajoutées avec Field calculator (x($geometry) et y($geometry)).
-![screen1](image
+Le canton du Valais est divisé en 10 zones numérotées à l’aide de Create grid et Add autoincremental field (voir capture). Comme les zones aux extrémités su valais étaient trop petites, elles sont été fusionnées à leur voisine avec Field calculator (CASE WHEN "NUM" IN (1, 2) THEN 1 WHEN "NUM" IN (9, 10) THEN 8 ELSE "NUM" - 1 END). Une jointure spatiale a permis d’attribuer à chaque point son numéro de zone (valeur "NUM"). Le champ fid est supprimé grâce à l’outil Drop field(s) pour éviter les erreurs liés aux identifiants dupliqués lors de l’enregistrement de la couche dans le GeoPackage.  Finalement, les colonnes X et Y correspondant aux coordonnées sont ajoutées avec Field calculator (x($geometry) et y($geometry)).
+![screen1](img/screen1.png)
 
 ##### 10. Création de la grille de prédiction
 
