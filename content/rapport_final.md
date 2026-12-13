@@ -32,9 +32,50 @@ La question de recherche principale est pértinente car le canton du Valais est 
 
 Puisque certaines couches étaient trop volumineuses, elles ont été découpées au préalable afin de ne garder que la partie concernant le Valais. C'est le cas du raster de l'altitude et de la couche contenant les surfaces forestières. Ces deux couches qui sont présentes dans le geopackage sont donc déjà modifiées. L'outil "clip" a été utilisé pour les surfaces forestières et l'outil clip "raster by mask layer" pour l'altitude. Dans les deux cas, le masque était le canton du valais. Ces deux étapes ne se trouvent pas dans la chaîne de pré-traitement ci-dessous.
 
-##### Chaîne de pré-traitement
+### Chaîne de pré-traitement
 
-La chaîne de pré-traitement est à effectuer sur QGIS. Elle suit les étapes suivantes:  
+La chaîne de pré-traitement est à effectuer sur QGIS. Elle suit les étapes suivantes:
+
+##### 1. Délimitation de la zone d’étude
+
+Le canton du Valais est sélectionné de la couche "tlm_kantonsgebiet" grâce à l'outil Extract by expression ("name" = 'Valais'). Cette couche permettra de restreindre les autre couches au domaine d'étude.
+
+##### 2. Préparation des données d’altitude et de précipitations
+
+Le raster d’altitude est reprojeté dans le système de coordonnées CH1903+ / LV95 (EPSG:2056) à l’aide de l’outil Warp (reproject). Le raster des précipitations est découpé en utilisant la couche du canton du Valais avec l’outil Clip raster by mask layer.
+
+##### 3. Calcul de la pente et de la nordicité
+
+La pente et l’orientation des versants sont calculées à partir du raster d'altitude à l’aide des outils Slope et Aspect. Comme Aspect donne des valeurs entre 0 et 360, la nordicité est calculée avec l’outil Raster calculator avec la formule "cos(A * 3.141592653589793 / 180)" où A est la valeur d'aspect. Les nouvelles valeurs obtenues varient entre −1 (sud) et 1 (nord), ce qui correspond à la nordicité.
+
+##### 4. Préparation des surfaces forestières
+
+Les surfaces forestières sont sélectionnées de "tlm_bb_bodenbedeckung" à l’aide de l’outil Extract by expression ("objektart" = 'Wald'). Un index spatial est créé avec Create spatial index afin d’accélérer les traitements. Une colonne "foret" prenant la valeur 1 est ensuite ajoutée avec l’outil Field calculator.
+
+##### 5. Sélection des points d’avalanche
+
+La couche des événements naturels est découpée avec clip selon les limites du Valais. Ensuite, seulement les avalanches sont conservés avec Extract by expression ("processus_determinant" = 'avalanche'). Finalement, une colonne "avalanche" prenant la valeur 1 est ajoutée avec field calculator.
+
+##### 6. Création des points de pseudo-absence
+
+Une zone tampon de 200 m est créée autour de chaque point d’avalanche grâce à l’outil Buffer pour créer des zones d'avalanche. Cela évitera qu'une pseudo-avalanche se trouve trop proche d'une avalanche. Ensuite, l'outil différence est utilisé afin de soustraire ces zones à la surface du Valais. Dans la surface résultante, 2 000 points de pseudo-absence sont répartis aléatoirement avec Random points in polygons. Finalement, une colonne "avalanche" prenant la valeur 0 est ajoutée avec field calculator.
+
+##### 7. Fusion des points et ajout des variables explicatives
+
+Les points d’avalanche et de pseudo-absence sont fusionnés en une seule couche avec Merge vector layers. Join attributes by location est utilisé avec comme entrée, la couche des points et la couche forêt. Cette opération permet d'ajouter la colonne foret aux points. Ceux qui se trouvent dans une foret se voient attribuer une valeur de 1 et les autres, une valeur NULL. Les valeurs d’altitude, de pente, de nordicité et de précipitations sont ajoutées aux points en répétant Sample raster values pour chaque raster.
+
+##### 8. Nettoyage des données
+
+Les valeurs NULL de la colonne foret sont remplacées par 0 avec Field calculator (coalesce("foret", 0)). Seuls les points n'ayant aucune valeur NULL attribuée aux variables explicatives sont conservés avec Extract by expression ("alt_1" IS NOT NULL
+AND "pente_1" IS NOT NULL AND "nord_1" IS NOT NULL AND "precip_1" IS NOT NULL). Un identifiant unique est ensuite attribué à chaque point avec Field calculator (@row_number).
+
+##### 9. Préparation de la validation spatiale
+
+Le canton du Valais est divisé en 10 zones numérotées à l’aide de Create grid et Add autoincremental field (voir figure 1). Comme les zones aux extrémités su valais étaient trop petites, elles sont été fusionnées à leur voisine avec Field calculator (CASE WHEN "NUM" IN (1, 2) THEN 1 WHEN "NUM" IN (9, 10) THEN 8 ELSE "NUM" - 1 END). Une jointure spatiale a permis d’attribuer à chaque point son numéro de zone (valeur "NUM"). Le champ fid est supprimé grâce à l’outil Drop field(s) pour éviter les erreurs liés aux identifiants dupliqués lors de l’enregistrement de la couche dans le GeoPackage.  Finalement, les colonnes X et Y correspondant aux coordonnées sont ajoutées avec Field calculator (x($geometry) et y($geometry)).
+
+##### 10. Création de la grille de prédiction
+
+Une grille de points espacés de 100 m est créée avec Create grid (voir figure 2). Ensuite, Un index spatial est créé pour les points de la grille de prédiction avec l’outil Create spatial index afin de réduire le temps de calcule. Les cinq variables explicatives sont attribuées à chaque point de la même manière que pour les points de classification. Comme pour les points de classification, seuls les points disposant de données complètes sont conservés.
 
 
 
