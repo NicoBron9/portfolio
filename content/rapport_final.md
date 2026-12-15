@@ -2,11 +2,11 @@
 
 ### Contexte et objectifs
 
-Le but de ce projet est de répondre à la question de recherche principale: 
+L'objectif de ce projet est de répondre à la question de recherche principale: 
 
 * Quelles sont les zones les plus susceptibles à un départ d’avalanche au Valais, en se basant sur le relief, les précipitations ainsi que sur la présence de forêt ?
 
-Puis de répondre à la question secondaire:
+Puis, de répondre à la question secondaire:
 
 * Un modèle entraîné sur une partie du canton prédit-il correctement les départ d’avalanche d’une partie qu’il n’a jamais vue ?
 
