@@ -80,7 +80,7 @@ Une grille de points espacés de 100 m est créée avec Create grid (voir figure
 
 ![screen1](img/screen2.png)
 
-![chaîne de pé-traitement](img/chaine.jpg)
+![chaîne de pé-traitement](img/Diapositive1.png)
 
 ### Résultats
 
