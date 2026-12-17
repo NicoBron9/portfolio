@@ -10,7 +10,6 @@ Puis, de répondre à la question secondaire:
 
 * Un modèle entraîné sur une partie du canton prédit-il correctement les départ d’avalanche d’une partie qu’il n’a jamais vue ?
 
-
 La question de recherche principale est pértinente car le canton du Valais est très exposé aux avalanches à cause de son relief montagneux et de son climat. Ces évènements peuvent représenter un danger pour la populations ou les infrastructures. Il est donc important de mieux comprendre les facteurs qui influencent leur déclenchement pour distinguer les zones potentiellement à risques des zones plus sures. La localisation du départ des avalanches dépend de plusieurs facteurs comme la pente, l'altitude, la nordicité, les précipitations moyennes et la couverture forestière. Et une seule variable ne suffit pas à expliquer la répartition du phénomène. C'est pour cette raison qu'utiliser un modèle entrainé tenant compte de toutes ces variables est intéressant. Afin de répondre à la question de recherche principale, deux carte seront produites. Une d'entre elle affichera la susceptibilité d'avalanche pour chaque point d'une grille de 100m de résolution. L'autre affichera les résultats d'une prédiction conforme pour la même grille de point. Comme c'est un problème de classification binaire, deux modèles de classification seront utilisés. Le premier est basé sur une forêt aléatoire, tandis que le deuxième est basé sur le régression logistique. Après une série de tests, seul le plus performant des deux sera gardé pour la réalisation des deux cartes. La zone d'étude sera divisée en huit parties. Ensuite, les modèles seront entrainés sur six d'entre elles puis testés sur deux d'entre elles.
 
 ##### Hypothèses:
@@ -76,13 +75,17 @@ Le canton du Valais est divisé en 10 zones numérotées à l’aide de Create g
 
 ##### 10. Création de la grille de prédiction
 
-Une grille de points espacés de 100 m est créée avec Create grid (voir figure). Ensuite, Un index spatial est créé pour les points de la grille de prédiction avec l’outil Create spatial index afin de réduire le temps de calcule. Les cinq variables explicatives sont attribuées à chaque point de la même manière que pour les points de classification. Comme pour les points de classification, seuls les points disposant de données complètes sont conservés.
+Une grille de points espacés de 100 m est créée avec Create grid (voir figure, Grid extend = Valais). Ensuite, Un index spatial est créé pour les points de la grille de prédiction avec l’outil Create spatial index afin de réduire le temps de calcule. Les cinq variables explicatives sont attribuées à chaque point de la même manière que pour les points de classification. Comme pour les points de classification, seuls les points disposant de données complètes (Sans NULL) sont conservés.
 
-![screen1](img/screen2.png)
+![screen1](img/screen3.png)
 
 ![chaîne de pé-traitement](img/Diapositive1.png)
 
 ### Résultats
+
+L’analyse des variables explicatives montre que l’altitude et la pente sont les variables les plus importantes pour le model basé sur la  forêt aléatoire. D'un autre côté les coefficients de la régression logistique les plus importants sont la pente et la présence de forêt. L'hypothèse 1 n'est donc qu'en partie vérifiée car les deux modèles ne donnent pas les mêmes résultats.
+
+Cependant, en se basant sur l'évaluation des modèles, l'hypothèse qui avançait que le model basé sur une forêt aléatoire prédisait mieux la présence d’une avalanche que le modèle de régression logistique est vérifiée.
 
 ##### Carte de susceptibilité aux avalanches
 
@@ -98,6 +101,18 @@ La carte de prédiction conforme donne trois catégories différentes:
 
 Les zones incertaines se trouvent principalement sur les versants montagneux, en particulier autour des zones classées comme avalanches. Il y a une grande proportion de points incertains ce qui montre encore que le modèle a de la la difficulté à distinguer les avalanches des pseudo-absences à partir des variables explicatives choisies.
 
+## Incertitudes de mesure
+
+Les données sources présentent des incertitudes car la localisation des avalanches, les mesures de l'altitude, les mesures des précipitations et la délimitation des surfaces forestières ne sont pas toujours précises. Par exemple, le modèle numérique de terrain a une résolution spatiale de 25 m, ce qui ne permet pas de représenter les variations locales du relief.
+
+L'autre source d’incertitude pourrait être les points de pseudo-absence qui ne correspondraient pas forcement à des zones dans lesquelles aucune avalanche ne s’est déclenchée.
+
+## Incertitudes d’estimation
+
+L’analyse des résidus affiche un résidu moyen de +0,57 pour les points d’avalanche et de −0,34 pour les points de pseudo-absence. Le modèle donne donc en moyenne une probabilité d’avalanche de 43 % auxpoints d’avalanche et de 34 % aux points de pseudo-absence. Cette différence de seulement 9% montre bien la difficulté que modèle rencontre à distinguer les deux types de points.
+
 ### Limites
+Les limites de ce projet sont en grande partie liées aux variables explicatives. Comme le montre la figure ci-dessous, les variables explicatives des deux types de points se chevauchent énormément. Cela a pour effet que le modèle n'arrive pas bien à distinguer les points d'avalanches des points de pseudo-absence. De plus, certaines variables explicatives sont manquantes. Le modèle n'a alors pas assez d'information pour réalisez une classification convenable. Afin d'améliorer le modèle, il faudrait ajouter d'autres variables explicatives comme l'épaisseur du manteau neigeux, la température ou les précipitations neigeuses.
 
-
+### Réponse aux questions de recherche
+Pour conclure, les avalanches se produisent en grande partie sur les versants montagneux, plus souvent hors des forêts et à des altitudes comprises entre 1700m et 2200m. Les fonds de vallée sont quant à elles, moins susceptibles aux avalanches. Comme les performances des deux modèles n'étaient pas satisfaisantes, il n'est pas possible d'affirmer qu'modèle entraîné sur une partie du canton prédit correctement les départ d’avalanche d’une partie qu’il n’a jamais vue. Mais cela aurait pu potentiellement être différent si les variables explicatives avaient été différentes. 
