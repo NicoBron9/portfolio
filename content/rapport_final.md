@@ -90,8 +90,8 @@ Cependant, en se basant sur l'évaluation des modèles, l'hypothèse qui avança
 ##### Carte de susceptibilité aux avalanches
 
 La carte de susceptibilité aux avalanches montre que les zones avec les probabilités d’avalanche les plus élevées se trouvent principalement sur les versants montagneux, tandis que les fonds de vallée ont une probabilité plus faible. Cela semble cohérent avec l'analyse des variables explicatives qui indiquait que la pente avait une influence positive sur les avalanches. De plus, ce résultat est cohérent avec la nature de l'avalanche qui est un phénomène gravitaire. Il est aussi possible de remarquer que les zones de très hautes altitudes présentent également des probabilités faibles. De nouveau, cela est cohérent avec l'analyse des variables et cela est surement du au manque de recensement des avalanches en haute altitude. la carte ne présente pas non plus de points avec une probabilité d'avalanche prédite proche de 1. Cela montre la difficulté que rencontre le modèle à distinguer les avalanches.
-![susceptibilité](img/susceptibilité)
 
+![susceptibilité](img/susceptibilite.png)
 
 ##### Probabilité conforme
 Pour estimer l’incertitude associée aux prédictions de chaque points, une prédiction conforme a été utilisée avec un niveau de couverture visé de 90 %. La calibration a été faite sur les points du jeu de test qui n’ont pas été utilisés lors de l’entraînement du modèle. Le quantile des scores de non-conformité qui a été obtenu est de 0,618, ce qui donne un seuil de probabilité de 0,382.
@@ -102,6 +102,8 @@ La carte de prédiction conforme donne trois catégories différentes:
 * Incertain (35,4 %) : 0,382 < la probabilité d’avalanche < 0,618
 
 Les zones incertaines se trouvent principalement sur les versants montagneux, en particulier autour des zones classées comme avalanches. Il y a une grande proportion de points incertains ce qui montre encore que le modèle a de la la difficulté à distinguer les avalanches des pseudo-absences à partir des variables explicatives choisies.
+
+![conforme](img/conforme.png)
 
 ## Incertitudes de mesure
 
