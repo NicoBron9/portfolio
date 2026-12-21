@@ -29,7 +29,7 @@ La question de recherche principale est pertinente car le canton du Valais est t
 | Limites cantonales | swissBOUNDARIES3D - tlm_kantonsgebiet | swisstopo | Vecteur (polygones) | [https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d](https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d) | 06.11.2026 | CH1903+ / LV95 (EPSG:2056) | — | Donnée d’entrée pour la délimitation de la zone d’étude et habillage de la carte |
 | Précipitations moyennes | old-climate-normals-grid.rnormy9120 | MétéoSuisse | Raster | [https://data.geo.admin.ch/browser/index.html#/collections/ch.meteoschweiz.ogd-climate-normals-grid/items/ch](https://data.geo.admin.ch/browser/index.html#/collections/ch.meteoschweiz.ogd-climate-normals-grid/items/ch) | 06.11.2026 | CH1903+ / LV95 (EPSG:2056) | 1 km | Variable explicative |
 
-Puisque certaines couches étaient trop volumineuses, elles ont été découpées au préalable afin de ne garder que la partie concernant le Valais. C'est le cas du raster de l'altitude et de la couche contenant les surfaces forestières. Ces deux couches qui sont présentes dans le GeoPackage sont donc déjà modifiées. L'outil "clip" a été utilisé pour les surfaces forestières et l'outil clip "raster by mask layer" pour l'altitude. Dans les deux cas, le masque était le canton du Valais. Ces deux étapes ne se trouvent pas dans la chaîne de pré-traitement ci-dessous.
+Puisque certaines couches étaient trop volumineuses, elles ont été découpées au préalable afin de ne garder que la partie concernant le Valais. C'est le cas du raster de l'altitude et de la couche contenant les surfaces forestières. Ces deux couches qui sont présentes dans le GeoPackage sont donc déjà modifiées. L'outil "clip" a été utilisé pour les surfaces forestières et l'outil clip "raster by mask layer" pour l'altitude. Dans les deux cas, le masque était le canton du Valais. Ces deux étapes ne se trouvent donc pas dans le model designer.
 
 ### Chaîne de prétraitement
 
@@ -107,13 +107,13 @@ Les zones incertaines se trouvent principalement sur les versants montagneux, en
 
 ## Incertitudes de mesure
 
-Les données sources présentent des incertitudes car la localisation des avalanches, les mesures de l'altitude, les mesures des précipitations et la délimitation des surfaces forestières ne sont pas toujours précises. Par exemple, le modèle numérique de terrain a une résolution spatiale de 25 m, ce qui ne permet pas de représenter les variations locales du relief.
+Les données sources présentent des incertitudes car la localisation des avalanches, les mesures de l'altitude, les mesures des précipitations et la délimitation des surfaces forestières ne sont pas toujours précises. Par exemple, le modèle numérique de terrain a une résolution spatiale de 100 m, ce qui ne permet pas de représenter les variations locales du relief.
 
 L'autre source d’incertitude pourrait être les points de pseudo-absence qui ne correspondraient pas forcément à des zones dans lesquelles aucune avalanche ne s’est déclenchée.
 
 ## Incertitudes d’estimation
 
-L’analyse des résidus affiche un résidu moyen de +0,57 pour les points d’avalanche et de −0,34 pour les points de pseudo-absence. Le modèle donne donc en moyenne une probabilité d’avalanche de 43 % aux points d’avalanche et de 34 % aux points de pseudo-absence. Cette différence de seulement 9% montre bien la difficulté que le modèle rencontre à distinguer les deux types de points.
+L’analyse des résidus affiche un résidu moyen de +0,57 pour les points d’avalanche et de −0,34 pour les points de pseudo-absence. Le modèle donne donc en moyenne une probabilité d’avalanche de 43 % aux points d’avalanche et de 34 % aux points de pseudo-absence. Cette différence de seulement 9 points de % montre bien la difficulté que le modèle rencontre à distinguer les deux types de points.
 
 ### Limites
 Les limites de ce projet sont en grande partie liées aux variables explicatives. Comme le montre la figure ci-dessous, les variables explicatives des deux types de points se chevauchent énormément. Cela a pour effet que le modèle n'arrive pas bien à distinguer les points d'avalanche des points de pseudo-absence. De plus, certaines variables explicatives sont manquantes. Le modèle n'a alors pas assez d'informations pour réaliser une classification convenable. Afin d'améliorer le modèle, il faudrait ajouter d'autres variables explicatives comme l'épaisseur du manteau neigeux, la température ou les précipitations neigeuses.
