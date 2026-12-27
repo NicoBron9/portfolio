@@ -12,8 +12,9 @@ Puis, de répondre à la question secondaire:
 
 La question de recherche principale est pertinente car le canton du Valais est très exposé aux avalanches à cause de son relief montagneux et de son climat. Ces évènements peuvent représenter un danger pour la la population ou les infrastructures. Il est donc important de mieux comprendre les facteurs qui influencent leur déclenchement pour distinguer les zones potentiellement à risque des zones plus sûres. La localisation du départ des avalanches dépend de plusieurs facteurs comme la pente, l'altitude, la nordicité, les précipitations moyennes et la couverture forestière. Et une seule variable ne suffit pas à expliquer la répartition du phénomène. C'est pour cette raison qu'utiliser un modèle entrainé tenant compte de toutes ces variables est intéressant. Afin de répondre à la question de recherche principale, deux cartes seront produites. Une d'entre elles affichera la susceptibilité aux avalanches pour chaque point d'une grille de 100m de résolution. L'autre affichera les résultats d'une prédiction conforme pour la même grille de points. Comme c'est un problème de classification binaire, deux modèles de classification seront utilisés. Le premier est basé sur une forêt aléatoire, tandis que le deuxième est basé sur une régression logistique. Après une série de tests, seul le plus performant des deux sera gardé pour la réalisation des deux cartes. La zone d'étude sera divisée en huit parties. Ensuite, les modèles seront entrainés sur six d'entre elles puis testés sur deux d'entre elles.
 
+### Téléchargement des données
 
-le dossier contenant tout les fichiers énoncés dans ce rapport est disponible sous le lien suivant: https://unils-my.sharepoint.com/:u:/r/personal/nicolas_bron_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fnicolas%5Fbron%5Funil%5Fch%2FDocuments%2FBron%5FNicolas%5Fprojet%2Ezip&parent=%2Fpersonal%2Fnicolas%5Fbron%5Funil%5Fch%2FDocuments&share=cQoy4H4m8w4nTpwQEkviokpqEgUDzb8CF0A5U27GLItmQnz80Q
+le dossier contenant tout les fichiers énoncés dans ce rapport est disponible sous le lien suivant: https://unils-my.sharepoint.com/:u:/r/personal/nicolas_bron_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fnicolas%5Fbron%5Funil%5Fch%2FDocuments%2FBron%5FNicolas%5Fprojet%2Ezip&parent=%2Fpersonal%2Fnicolas%5Fbron%5Funil%5Fch%2FDocuments&share=cQoKwGID8RG7TLhKU6EgkDADEgUDI3JLHwCVKUIw54VQYq2T%5FQ
 
 ##### Hypothèses:
 
@@ -120,11 +121,10 @@ L’analyse des résidus affiche un résidu moyen de +0,57 pour les points d’a
 
 ### Limites
 Les limites de ce projet sont en grande partie liées aux variables explicatives. Comme le montre la figure ci-dessous, les variables explicatives des deux types de points se chevauchent énormément. Cela a pour effet que le modèle n'arrive pas bien à distinguer les points d'avalanche des points de pseudo-absence. De plus, certaines variables explicatives sont manquantes. Le modèle n'a alors pas assez d'informations pour réaliser une classification convenable. Afin d'améliorer le modèle, il faudrait ajouter d'autres variables explicatives comme l'épaisseur du manteau neigeux, la température ou les précipitations neigeuses.
+
 ![screen1](img/box1.png)
+
 ![screen1](img/box2.png)
 
 ### Réponse aux questions de recherche
 Pour conclure, les avalanches se produisent en grande partie sur les versants montagneux, plus souvent hors des forêts et à des altitudes comprises entre 1700m et 2200m. Les fonds de vallée sont, quant à eux, moins susceptibles aux avalanches. Comme les performances des deux modèles n'étaient pas satisfaisantes, il n'est pas possible d'affirmer qu'un modèle entraîné sur une partie du canton prédit correctement les départs d’avalanche d’une partie qu’il n’a jamais vue. Mais cela aurait pu potentiellement être différent si les variables explicatives avaient été différentes.
-
-### Téléchargement des données
-Le dossier Bron_Nicolas_projet peut être téléchargé en suivant le lien de téléchargement suivant: https://unils-my.sharepoint.com/:u:/r/personal/nicolas_bron_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fnicolas%5Fbron%5Funil%5Fch%2FDocuments%2FBron%5FNicolas%5Fprojet%2Ezip&parent=%2Fpersonal%2Fnicolas%5Fbron%5Funil%5Fch%2FDocuments&share=cQoKwGID8RG7TLhKU6EgkDADEgUDI3JLHwCVKUIw54VQYq2T%5FQ
