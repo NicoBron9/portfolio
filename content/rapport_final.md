@@ -120,6 +120,8 @@ L’analyse des résidus affiche un résidu moyen de +0,57 pour les points d’a
 
 ### Limites
 Les limites de ce projet sont en grande partie liées aux variables explicatives. Comme le montre la figure ci-dessous, les variables explicatives des deux types de points se chevauchent énormément. Cela a pour effet que le modèle n'arrive pas bien à distinguer les points d'avalanche des points de pseudo-absence. De plus, certaines variables explicatives sont manquantes. Le modèle n'a alors pas assez d'informations pour réaliser une classification convenable. Afin d'améliorer le modèle, il faudrait ajouter d'autres variables explicatives comme l'épaisseur du manteau neigeux, la température ou les précipitations neigeuses.
+![screen1](img/box1.png)
+![screen1](img/box2.png)
 
 ### Réponse aux questions de recherche
 Pour conclure, les avalanches se produisent en grande partie sur les versants montagneux, plus souvent hors des forêts et à des altitudes comprises entre 1700m et 2200m. Les fonds de vallée sont, quant à eux, moins susceptibles aux avalanches. Comme les performances des deux modèles n'étaient pas satisfaisantes, il n'est pas possible d'affirmer qu'un modèle entraîné sur une partie du canton prédit correctement les départs d’avalanche d’une partie qu’il n’a jamais vue. Mais cela aurait pu potentiellement être différent si les variables explicatives avaient été différentes.
