@@ -53,7 +53,7 @@ La pente et l’orientation des versants sont calculées à partir du raster d'a
 
 ##### 4. Préparation des surfaces forestières
 
-Les surfaces forestières sont sélectionnées dans "tlm_bb_bodenbedeckung" à l’aide de l’outil Extract by expression ("objektart" = 'Wald'). Un index spatial est créé avec Create spatial index afin d’accélérer les traitements. Une colonne "foret" prenant la valeur 1 est ensuite ajoutée avec l’outil Field calculator.
+Les surfaces forestières sont sélectionnées dans "tlm_bb_bodenbedeckung" à l’aide de l’outil Extract by expression ("objektart" = 'Wald'). Un index spatial est créé avec Create spatial index afin de réduire le temps de calcul. Une colonne "foret" prenant la valeur 1 est ensuite ajoutée avec l’outil Field calculator.
 
 ##### 5. Sélection des points d’avalanche
 
