@@ -41,7 +41,7 @@ La chaîne de pré-traitement est à effectuer sur QGIS. Elle suit les étapes s
 
 ##### 1. Délimitation de la zone d’étude
 
-Le canton du Valais est sélectionné dans la couche "tlm_kantonsgebiet" grâce à l'outil Extract by expression ("name" = 'Valais'). Cette couche permettra de restreindre les autres couches au domaine d'étude.
+Le canton du Valais est sélectionné dans la couche "tlm_kantonsgebiet" grâce à l'outil Extract by expression ("name" = 'Valais'). Cette couche permettra de découper les autres couches pour qu'elles correspondent domaine d'étude.
 
 ##### 2. Préparation des données d’altitude et de précipitations
 
@@ -67,19 +67,19 @@ Une zone tampon de 200 m est créée autour de chaque point d’avalanche grâce
 
 Les points d’avalanche et de pseudo-absence sont fusionnés en une seule couche avec Merge vector layers. Join attributes by location est utilisé avec comme entrée, la couche des points et la couche forêt. Cette opération permet d'ajouter la colonne foret aux points. Ceux qui se trouvent dans une foret se voient attribuer une valeur de 1 et les autres, une valeur NULL. Les valeurs d’altitude, de pente, de nordicité et de précipitations sont ajoutées aux points en répétant Sample raster values pour chaque raster.
 
-##### 8. Nettoyage des données
+##### 8. Conservation des points valides
 
 Les valeurs NULL de la colonne foret sont remplacées par 0 avec Field calculator (coalesce("foret", 0)). Seuls les points n'ayant aucune valeur NULL attribuée aux variables explicatives sont conservés avec Extract by expression ("alt_1" IS NOT NULL
 AND "pente_1" IS NOT NULL AND "nord_1" IS NOT NULL AND "precip_1" IS NOT NULL). Un identifiant unique est ensuite attribué à chaque point avec Field calculator (@row_number).
 
-##### 9. Préparation de la validation spatiale
+##### 9. Attribution de la zone et ajout des coordonnées
 
 Le canton du Valais est divisé en 10 zones numérotées à l’aide de Create grid et Add autoincremental field (voir capture). Comme les zones aux extrémités du Valais étaient trop petites, elles ont été fusionnées à leur voisine avec Field calculator (CASE WHEN "NUM" IN (1, 2) THEN 1 WHEN "NUM" IN (9, 10) THEN 8 ELSE "NUM" - 1 END). Une jointure spatiale a permis d’attribuer à chaque point son numéro de zone (valeur "NUM"). Le champ fid est supprimé grâce à l’outil Drop field(s) pour éviter les erreurs liées aux identifiants dupliqués lors de l’enregistrement de la couche dans le GeoPackage.  Finalement, les colonnes X et Y correspondant aux coordonnées sont ajoutées avec Field calculator (x($geometry) et y($geometry)).
 ![screen1](img/screen1.png)
 
 ##### 10. Création de la grille de prédiction
 
-Une grille de points espacés de 100 m est créée avec Create grid (voir figure, Grid extent = Valais). Ensuite, un index spatial est créé pour les points de la grille de prédiction avec l’outil Create spatial index afin de réduire le temps de calcul. Les cinq variables explicatives sont attribuées à chaque point de la même manière que pour les points de classification. Comme pour les points de classification, seuls les points disposant de données complètes (Sans NULL) sont conservés.
+Une grille de points espacés de 100 m est créée avec Create grid (voir figure, Grid extent = Valais). Ensuite, un index spatial est créé pour les points de la grille de prédiction avec l’outil Create spatial index afin de réduire le temps de calcul. Les cinq variables explicatives sont attribuées à chaque point de la même manière que pour les points de classification. Comme pour les points de classification, seuls les points aillant des données complètes (Sans NULL) sont conservés.
 
 ![screen1](img/screen3.png)
 
@@ -128,3 +128,6 @@ Les limites de ce projet sont en grande partie liées aux variables explicatives
 
 ### Réponse aux questions de recherche
 Pour conclure, les avalanches se produisent en grande partie sur les versants montagneux, plus souvent hors des forêts et à des altitudes comprises entre 1700m et 2200m. Les fonds de vallée sont, quant à eux, moins susceptibles aux avalanches. Comme les performances des deux modèles n'étaient pas satisfaisantes, il n'est pas possible d'affirmer qu'un modèle entraîné sur une partie du canton prédit correctement les départs d’avalanche d’une partie qu’il n’a jamais vue. Mais cela aurait pu potentiellement être différent si les variables explicatives avaient été différentes.
+
+### Usage de l'IA
+Pour la partie écriture, l'IA conversationnelle a été utilisée dans ce projet pour corriger les fautes de français du rapport final et du Notebook. Pour la partie code, elle a été utilisée pour rechercher des manières de personnaliser l'affichage des cartes (couleurs, titre en gras, etc...)    
